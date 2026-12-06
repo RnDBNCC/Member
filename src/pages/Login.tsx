@@ -98,7 +98,6 @@ export default function Login() {
       navigate("/dashboard");
     } catch (error) {
       const err = error as any;
-      console.error('Login error:', err);
       const errorMsg = err.response?.data?.msg || err.response?.data?.message || err.message || 'Invalid username or password';
       form.setFields([
         { name: "username", errors: [errorMsg] },

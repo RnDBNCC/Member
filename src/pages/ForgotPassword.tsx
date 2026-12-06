@@ -41,7 +41,7 @@ const ForgotPassword = () => {
     } catch (error) {
       const err = error as any;
       message.error(
-        err?.response?.data?.message ??
+        err?.response?.data?.msg ??
           "Failed to send reset password email."
       );
     } finally {

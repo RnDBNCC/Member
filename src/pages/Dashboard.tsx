@@ -13,7 +13,7 @@ import {
   Modal,
   Form,
   Input,
-  message,
+  App,
   type MenuProps
 } from 'antd';
 import {
@@ -99,6 +99,7 @@ interface ChangePasswordFormValues {
 
 export default function Dashboard() {
   const navigate = useNavigate();
+  const { message } = App.useApp();
   const [enrolledClass, setEnrolledClass] = useState<Class | null>(null);
   const [sessions, setSessions] = useState<DashboardSession[]>([]);
   const [announcements, setAnnouncements] = useState<any[]>([]);
@@ -198,7 +199,7 @@ export default function Dashboard() {
       if (error?.errorFields) return;
 
       const apiMessage =
-        error?.response?.data?.message ||
+        error?.response?.data?.msg ||
         'Gagal mengubah password. Silakan coba lagi.';
       message.error(apiMessage);
     } finally {
@@ -506,9 +507,13 @@ export default function Dashboard() {
           <Form.Item
             label="Password Baru"
             name="newPassword"
+            extra="Minimal 8 karakter, berisi huruf dan angka."
             rules={[
               { required: true, message: 'Password baru wajib diisi' },
-              { min: 8, message: 'Password baru minimal 8 karakter' },
+              {
+                pattern: /^(?=.*[A-Za-z])(?=.*\d).{8,}$/,
+                message: 'Password minimal 8 karakter, berisi huruf dan angka',
+              },
             ]}
           >
             <Input.Password placeholder="Masukkan password baru" />
